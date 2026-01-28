@@ -10,7 +10,6 @@ import com.example.crud.model.User;
 import com.example.crud.repository.UserRepository;
 
 @Service
-@Transactional
 public class UserService {
 
     private final UserRepository userRepository;
@@ -20,6 +19,7 @@ public class UserService {
     }
 
     // Create
+    @Transactional
     public User createUser(User user) {
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new IllegalArgumentException("이미 존재하는 이메일입니다: " + user.getEmail());
@@ -40,6 +40,7 @@ public class UserService {
     }
 
     // Update
+    @Transactional
     public User updateUser(Long id, User userDetails) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다. ID: " + id));
@@ -58,6 +59,7 @@ public class UserService {
     }
 
     // Delete
+    @Transactional
     public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) {
             throw new IllegalArgumentException("사용자를 찾을 수 없습니다. ID: " + id);
