@@ -1,13 +1,13 @@
 package com.example.crud.service;
 
-import com.example.crud.model.User;
-import com.example.crud.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Optional;
+import com.example.crud.model.User;
+import com.example.crud.repository.UserRepository;
 
 @Service
 @Transactional
@@ -15,7 +15,6 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    @Autowired
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
